@@ -3,21 +3,28 @@ document.addEventListener('DOMContentLoaded', function() {
     const navbar = document.querySelector('.navbar');
     const navItems = document.querySelector('.items');
 
+    const setMenuOpen = (isOpen) => {
+        navbar.classList.toggle('h-class', !isOpen);
+        navItems.classList.toggle('v-class', !isOpen);
+        burger.setAttribute('aria-expanded', String(isOpen));
+        burger.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    };
+
     burger.addEventListener('click', () => {
-        navbar.classList.toggle('h-class');
-        navItems.classList.toggle('v-class');
-        
-        // Toggle burger icon animation
-        burger.classList.toggle('toggle');
+        setMenuOpen(burger.getAttribute('aria-expanded') !== 'true');
     });
 
-    // Close menu when clicking on a link
     const navLinks = document.querySelectorAll('.navbar li a');
     navLinks.forEach(link => {
         link.addEventListener('click', () => {
-            navbar.classList.add('h-class');
-            navItems.classList.add('v-class');
-            burger.classList.remove('toggle');
+            setMenuOpen(false);
         });
+    });
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') {
+            setMenuOpen(false);
+            burger.focus();
+        }
     });
 });
