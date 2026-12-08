@@ -8,8 +8,9 @@
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <section class="main">
-        <div class="navbar h-class">
+        <nav id="main-navigation" class="navbar h-class" aria-label="Main navigation">
            <ul class="items v-class">
                <li><a href="#">Home</a></li>
                <li><a href="/about.html">About</a></li>
@@ -17,16 +18,16 @@
                <li><a href="/contact.html">Contact</a></li>
            </ul>
            <button class="btn">Buy Now</button>
-        </div>
-        <div class="burger">&#9776;</div>
-        <div class="main-heading">
+        </nav>
+        <button type="button" class="burger" aria-label="Open navigation menu" aria-controls="main-navigation" aria-expanded="false">&#9776;</button>
+        <main id="main-content" class="main-heading">
            <p class="para">handcrafted luxury chocolates</p>
            <h1 class="heading">Dark Chocolate Excellence</h1>
            <p class="mid-para">Indulge in our premium 70% dark chocolate, crafted from single-origin cocoa beans. 
            Each bite delivers rich, complex flavors with notes of red berries and a hint of vanilla, 
            perfectly balanced with just the right amount of sweetness for a truly sophisticated experience.</p>
              <button class="btn btn1">Discover More</button>
-        </div>
+        </main>
     </section>
 
     <!-- ___________-story-_________ -->
